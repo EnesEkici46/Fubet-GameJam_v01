@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://dunya/zindan/zindan.tscn" id="1"]
+[ext_resource type="Script" path="res://dunya/kale_ici/kale_ici.gd" id="2"]
+
+[node name="KaleIci" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Ay" parent="."]
+light_color = Color(0.6, 0.72, 1, 1)
+light_energy = 0.7

@@ -1,0 +1,17 @@
+# Isletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Godot
+.godot/
+
+# Teslim paketleri
+cikti/
+
+# Gizli bilgiler
+.env
+*.key
+
+# Obsidian (kisisel ayarlar)
+.obsidian/

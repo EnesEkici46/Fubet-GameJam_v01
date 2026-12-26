@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://cekirdek/etkilesim/anahtar.gd" id="1"]
+
+[sub_resource type="SphereShape3D" id="sekil"]
+radius = 0.8
+
+[sub_resource type="StandardMaterial3D" id="altin"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+emission_enabled = true
+emission = Color(0.6, 0.45, 0.05, 1)
+
+[sub_resource type="BoxMesh" id="govde"]
+material = SubResource("altin")
+size = Vector3(0.15, 0.15, 0.6)
+
+[node name="Anahtar" type="Area3D"]
+script = ExtResource("1")
+ipucu = "E: Anahtarı al"
+
+[node name="Alan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("sekil")
+
+[node name="Gorsel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("govde")

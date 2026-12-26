@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://oyuncu/oyuncu.gd" id="1"]
+[ext_resource type="Script" path="res://cekirdek/kacis.gd" id="2"]
+[ext_resource type="PackedScene" path="res://oyuncu/kilit_acma/kilit_acma.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://gorsel/karakter/kasif/kasif.fbx" id="4"]
+[ext_resource type="Script" path="res://cekirdek/karakter/canlandirici.gd" id="5"]
+
+[sub_resource type="CapsuleShape3D" id="sekil"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="algi"]
+radius = 1.4
+
+[node name="Oyuncu" type="CharacterBody3D"]
+script = ExtResource("1")
+
+[node name="Sekil" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("sekil")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Karakter" parent="Model" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Canlandirici" type="Node" parent="Model/Karakter"]
+script = ExtResource("5")
+
+[node name="Algi" type="Area3D" parent="."]
+monitorable = false
+
+[node name="Sekil" type="CollisionShape3D" parent="Algi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("algi")
+
+[node name="Kamera" type="Camera3D" parent="."]
+top_level = true
+projection = 1
+current = true
+size = 16.0
+far = 200.0
+
+[node name="Kacis" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="KilitAcma" parent="." instance=ExtResource("3")]

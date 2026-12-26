@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://dunya/zindan/zindan.tscn" id="1"]
+[ext_resource type="Script" path="res://dunya/surlar/surlar.gd" id="2"]
+
+[sub_resource type="Environment" id="gece"]
+background_mode = 1
+background_color = Color(0.06, 0.1, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.7, 0.95, 1)
+ambient_light_energy = 0.55
+
+[node name="Surlar" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Ortam" parent="."]
+environment = SubResource("gece")
+
+[node name="Ay" parent="."]
+light_color = Color(0.68, 0.79, 1, 1)
+light_energy = 1.1

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://cekirdek/etkilesim/kilitli_kapi.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="alan"]
+size = Vector3(2.2, 2, 2.6)
+
+[sub_resource type="BoxShape3D" id="sekil"]
+size = Vector3(1.5, 2.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="tahta"]
+albedo_color = Color(0.45, 0.27, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="kanat"]
+material = SubResource("tahta")
+size = Vector3(1.5, 2.2, 0.2)
+
+[node name="KilitliKapi" type="Area3D"]
+script = ExtResource("1")
+ipucu = "E: Kilidi aç"
+
+[node name="Alan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("alan")
+
+[node name="Govde" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
+
+[node name="Gorsel" type="MeshInstance3D" parent="Govde"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.1, 0)
+mesh = SubResource("kanat")
+
+[node name="Sekil" type="CollisionShape3D" parent="Govde"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.1, 0)
+shape = SubResource("sekil")
